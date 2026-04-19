@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MWANGAZA HEALTH — Ethical Advertising Campaign</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0e1a12;
+      --green:    #1a4a2e;
+      --green-lt: #2d6e47;
+      --red:      #c0392b;
+      --cream:    #f4f0e6;
+      --warm:     #e8e0cc;
+      --muted:    #7a7060;
+      --gold:     #b5860d;
+      --border:   rgba(14,26,18,0.12);
+      --serif:    'Fraunces', Georgia, serif;
+      --sans:     'Epilogue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 2.5rem; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       COVER
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .cover {
+      min-height: 100vh;
+      background: var(--ink);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Geometric background pattern */
+    .cover-pattern {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+    .cover-pattern svg { width: 100%; height: 100%; }
+
+    /* Red stripe */
+    .cover-stripe {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: var(--red);
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative; z-index: 2;
+    }
+    .cover-org {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .org-mark {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+    .org-name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .org-sub {
+      font-size: 0.68rem;
+      color: rgba(244,240,230,0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-top: 2px;
+    }
+    .cover-meta {
+      text-align: right;
+      font-size: 0.68rem;
+      color: rgba(244,240,230,0.35);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.8;
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+
+    .cover-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 2rem;
+      position: relative; z-index: 2;
+    }
+
+    .cover-campaign-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .cover-campaign-label::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--red);
+    }
+
+    .cover-headline {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+    }
+    .cover-headline em {
+      font-style: italic;
+      color: var(--green-lt);
+    }
+    .cover-headline .red { color: var(--red); }
+
+    .cover-tagline {
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      color: rgba(244,240,230,0.55);
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative; z-index: 2;
+    }
+    .cover-brief-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.25);
+      font-weight: 300;
+    }
+    .cover-scroll {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .scroll-bar {
+      width: 1px; height: 36px;
+      background: rgba(244,240,230,0.15);
+      animation: grow 2s ease-in-out infinite;
+    }
+    @keyframes grow { 0%,100%{height:36px;opacity:.2} 50%{height:52px;opacity:.5} }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       CAMPAIGN CONCEPT
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .concept {
+      background: var(--cream);
+      padding: 8rem 0;
+    }
+    .sec-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .sec-label::after { content:''; flex:1; height:1px; background:var(--border); }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .sec-title em { font-style: italic; color: var(--green); }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 5rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .concept-doc {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .doc-header {
+      background: var(--green);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .doc-header-title {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .doc-badge {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.55);
+      font-weight: 300;
+    }
+    .doc-body { padding: 2rem; }
+    .doc-row {
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 0;
+    }
+    .doc-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .doc-key {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    .doc-val {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+    .doc-val strong { color: var(--green); font-weight: 600; }
+    .doc-val em { font-style: italic; color: var(--red); }
+
+    .concept-principles {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .principle-card {
+      border-left: 3px solid var(--green);
+      padding: 1.5rem 1.8rem;
+      background: white;
+      border-radius: 0 12px 12px 0;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .principle-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 30px rgba(14,26,18,0.08);
+    }
+    .principle-card.red-border { border-left-color: var(--red); }
+    .pc-num {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .pc-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+    .pc-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       BILLBOARD
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .billboard-section {
+      background: var(--warm);
+      padding: 8rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .billboard-frame {
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    /* Outdoor billboard mockup */
+    .billboard-mount {
+      background: #2a2218;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 40px 100px rgba(14,26,18,0.25);
+      position: relative;
+    }
+    .billboard-mount::before {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 50%;
+      transform: translateX(-50%);
+      width: 20px; height: 40px;
+      background: #1a1510;
+      border-radius: 0 0 4px 4px;
+    }
+    .billboard-mount::after {
+      content: '';
+      position: absolute;
+      bottom: -52px; left: 50%;
+      transform: translateX(-50%);
+      width: 120px; height: 12px;
+      background: #111;
+      border-radius: 2px;
+    }
+
+    .billboard {
+      aspect-ratio: 14/5;
+      background: var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+    }
+
+    /* Left panel — green */
+    .bb-left {
+      width: 38%;
+      background: var(--green);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .bb-left::after {
+      content: '';
+      position: absolute;
+      right: -1px; top: 0; bottom: 0;
+      width: 60px;
+      background: linear-gradient(90deg, var(--green), transparent);
+    }
+    .bb-org {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .bb-org-mark {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(244,240,230,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--cream);
+    }
+    .bb-org-name {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: rgba(244,240,230,0.7);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .bb-main-text {
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: clamp(1.4rem, 3vw, 2.8rem);
+      color: var(--cream);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .bb-main-text em { font-style: italic; color: var(--gold); }
+    .bb-cta {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.55);
+      font-weight: 500;
+    }
+
+    /* Right panel */
+    .bb-right {
+      flex: 1;
+      padding: 3rem 3rem 3rem 4rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      position: relative;
+    }
+    /* Subtle pattern */
+    .bb-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(26,74,46,0.15), transparent 70%);
+    }
+    .bb-big-num {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(244,240,230,0.06);
+      letter-spacing: -0.05em;
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .bb-message {
+      position: relative; z-index: 1;
+    }
+    .bb-msg-top {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .bb-msg-main {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .bb-msg-main em { font-style: italic; color: var(--green-lt); }
+    .bb-msg-sub {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: rgba(244,240,230,0.4);
+      line-height: 1.6;
+      font-weight: 300;
+      max-width: 280px;
+    }
+    .bb-hotline {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--red);
+      border-radius: 4px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.05em;
+    }
+
+    .billboard-caption {
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .billboard-caption strong { color: var(--ink); font-weight: 600; }
+
+    /* Billboard rationale */
+    .bb-rationale {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .bbr-item {
+      padding: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .bbr-num {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+    .bbr-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .bbr-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       SOCIAL MEDIA POST
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .social-section {
+      background: var(--cream);
+      padding: 8rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .social-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      margin-top: 4rem;
+      align-items: center;
+    }
+
+    /* Phone mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 280px;
+      background: #0a0a0a;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.05);
+      position: relative;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 12px; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 22px;
+      background: #0a0a0a;
+      border-radius: 0 0 14px 14px;
+      z-index: 10;
+    }
+    .phone-screen {
+      background: white;
+      border-radius: 34px;
+      overflow: hidden;
+    }
+
+    /* Instagram UI */
+    .ig-header {
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 0.5px solid #eee;
+    }
+    .ig-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #ff7043);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+      border: 1.5px solid var(--green);
+    }
+    .ig-handle { font-size: 0.65rem; font-weight: 600; color: #111; }
+    .ig-location { font-size: 0.55rem; color: #999; }
+    .ig-more { margin-left: auto; font-size: 0.9rem; color: #999; }
+
+    /* The actual post image area */
+    .ig-image {
+      aspect-ratio: 1;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.4rem;
+    }
+    .ig-img-pattern {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26,74,46,0.4) 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 20px,
+          rgba(244,240,230,0.02) 20px,
+          rgba(244,240,230,0.02) 21px
+        );
+    }
+    .ig-img-top {
+      position: relative; z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .ig-campaign-tag {
+      font-size: 0.45rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.6);
+      font-weight: 500;
+    }
+    .ig-red-bar {
+      width: 3px; height: 30px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+    .ig-img-main {
+      position: relative; z-index: 2;
+    }
+    .ig-big-text {
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.5rem;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+    }
+    .ig-big-text em { color: var(--green-lt); font-style: italic; }
+    .ig-sub-text {
+      font-size: 0.5rem;
+      color: rgba(244,240,230,0.5);
+      line-height: 1.6;
+      font-weight: 300;
+      margin-top: 0.5rem;
+    }
+    .ig-img-bottom {
+      position: relative; z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .ig-org-small {
+      font-size: 0.42rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.4);
+    }
+    .ig-cta-pill {
+      background: var(--red);
+      border-radius: 3px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.4rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* IG Actions */
+    .ig-actions {
+      padding: 0.5rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .ig-icon { font-size: 1rem; }
+    .ig-saves { margin-left: auto; font-size: 0.9rem; }
+    .ig-likes {
+      padding: 0 0.8rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #111;
+    }
+    .ig-caption {
+      padding: 0 0.8rem 0.8rem;
+      font-size: 0.55rem;
+      color: #333;
+      line-height: 1.5;
+    }
+    .ig-caption strong { font-weight: 700; }
+
+    .social-info { }
+    .social-specs {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .spec-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+    .spec-key {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .spec-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       CASTING BRIEF
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .casting {
+      background: var(--green);
+      padding: 8rem 0;
+    }
+    .casting .sec-label { color: rgba(244,240,230,0.45); }
+    .casting .sec-label::after { background: rgba(244,240,230,0.15); }
+    .casting .sec-title { color: var(--cream); }
+    .casting .sec-title em { color: var(--gold); }
+
+    .casting-intro {
+      font-size: 0.95rem;
+      color: rgba(244,240,230,0.6);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 620px;
+      margin: 1.5rem 0 3rem;
+    }
+
+    .casting-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .cast-card {
+      background: rgba(244,240,230,0.06);
+      border: 1px solid rgba(244,240,230,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: background 0.3s;
+    }
+    .cast-card:hover { background: rgba(244,240,230,0.1); }
+    .cast-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--cream);
+    }
+    .av-gold   { background: rgba(181,134,13,0.35); border: 2px solid rgba(181,134,13,0.5); }
+    .av-red    { background: rgba(192,57,43,0.3);   border: 2px solid rgba(192,57,43,0.5); }
+    .av-green  { background: rgba(244,240,230,0.15); border: 2px solid rgba(244,240,230,0.2); }
+    .cast-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+    .cast-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.45);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .cast-desc {
+      font-size: 0.83rem;
+      color: rgba(244,240,230,0.6);
+      line-height: 1.65;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .cast-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .cast-tag {
+      font-size: 0.62rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: rgba(244,240,230,0.1);
+      color: rgba(244,240,230,0.6);
+      font-weight: 400;
+    }
+
+    .casting-principles {
+      background: rgba(244,240,230,0.05);
+      border: 1px solid rgba(244,240,230,0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+    .cp-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .cp-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      list-style: none;
+    }
+    .cp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: rgba(244,240,230,0.65);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+    .cp-list li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       WHAT WE WILL NOT DO
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .nots {
+      background: var(--cream);
+      padding: 8rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .nots-intro {
+      max-width: 560px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+      margin: 1rem 0 3.5rem;
+    }
+    .not-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .not-item {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: start;
+      gap: 1.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .not-item:last-child { border-bottom: none; }
+    .not-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: rgba(192,57,43,0.15);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .not-content {}
+    .not-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .not-title::before {
+      content: '✕';
+      color: var(--red);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .not-reason {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+      max-width: 600px;
+    }
+    .not-reason strong { color: var(--ink); font-weight: 600; }
+    .not-badge {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      background: rgba(192,57,43,0.08);
+      border-radius: 100px;
+      padding: 0.3rem 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       ETHICAL RATIONALE
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .rationale {
+      background: var(--ink);
+      padding: 8rem 0;
+    }
+    .rationale .sec-label { color: rgba(244,240,230,0.35); }
+    .rationale .sec-label::after { background: rgba(244,240,230,0.08); }
+    .rationale .sec-title { color: var(--cream); }
+    .rationale .sec-title em { color: var(--green-lt); }
+
+    .rationale-quote {
+      margin: 3rem 0;
+      padding: 3rem;
+      border-left: 4px solid var(--red);
+      background: rgba(244,240,230,0.03);
+      border-radius: 0 16px 16px 0;
+    }
+    .rq-text {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .rq-attr {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.35);
+      font-weight: 300;
+    }
+
+    .rationale-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .rat-card {
+      padding: 2rem;
+      background: rgba(244,240,230,0.04);
+      border: 1px solid rgba(244,240,230,0.07);
+      border-radius: 14px;
+    }
+    .rat-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .rat-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+    .rat-desc {
+      font-size: 0.83rem;
+      color: rgba(244,240,230,0.5);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━
+       CLOSING
+    ━━━━━━━━━━━━━━━━━━━━━━ */
+    .closing {
+      background: var(--red);
+      padding: 6rem 0;
+      text-align: center;
+    }
+    .closing-text {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .closing-text em { font-style: italic; color: rgba(244,240,230,0.6); }
+    .closing-sub {
+      font-size: 0.9rem;
+      color: rgba(244,240,230,0.65);
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+    .closing-meta {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .cm {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244,240,230,0.45);
+    }
+    .cm strong { display: block; color: rgba(244,240,230,0.8); font-weight: 600; margin-bottom: 0.2rem; }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 900px) {
+      .concept-grid, .social-layout, .rationale-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .casting-grid { grid-template-columns: 1fr; }
+      .bb-rationale { grid-template-columns: 1fr; }
+      .cp-list { grid-template-columns: 1fr; }
+      .not-item { grid-template-columns: 40px 1fr; }
+      .not-badge { display: none; }
+      .phone { width: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ COVER ══ -->
+  <section class="cover">
+    <div class="cover-stripe"></div>
+
+    <!-- Background pattern -->
+    <div class="cover-pattern">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.3"/>
+          </pattern>
+        </defs>
+        <rect width="100" height="100" fill="url(#grid)"/>
+      </svg>
+    </div>
+
+    <div class="cover-top">
+      <div class="cover-org">
+        <div class="org-mark">M</div>
+        <div>
+          <div class="org-name">MWANGAZA HEALTH</div>
+          <div class="org-sub">Ethical Advertising Campaign</div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        CMG 421<br>
+        Advertising & Campaign Design<br>
+        Keith Singi · GCA/036/2022
+      </div>
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-campaign-label">Campaign Name</div>
+      <h1 class="cover-headline">
+        KUJA<br>
+        <em>TUONGEE.</em><br>
+        <span class="red">Sawa Unafeel aje?</span>
+      </h1>
+      <p class="cover-tagline">
+        <em>"Come, let's talk. OK?"</em> — A culturally grounded health campaign encouraging young Kenyan men aged 18–30 to normalise health check-ups through honest, non-stigmatising design.
+      </p>
+    </div>
+
+    <div class="cover-footer">
+      <div class="cover-brief-tag">Ethical / Inclusive Design · Authentic Representation</div>
+      <div class="cover-scroll">
+        <div class="scroll-bar"></div>
+        Scroll
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CAMPAIGN CONCEPT ══ -->
+  <section class="concept">
+    <div class="container">
+      <div class="sec-label reveal">01 — Campaign Concept</div>
+      <h2 class="sec-title reveal">The <em>brief.</em> The thinking. The direction.</h2>
+
+      <div class="concept-grid">
+        <div class="concept-doc reveal">
+          <div class="doc-header">
+            <div class="doc-header-title">Campaign Concept Document</div>
+            <div class="doc-badge">One Page</div>
+          </div>
+          <div class="doc-body">
+            <div class="doc-row">
+              <div class="doc-key">Campaign Name</div>
+              <div class="doc-val"><strong>KUJA TUONGEE. Sawa Uko fiti?</strong> — Kiswahili: "Come, let's talk. OK?"</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-key">Client</div>
+              <div class="doc-val">MWANGAZA HEALTH — Kenyan non-profit focused on men's preventive health</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-key">Target Audience</div>
+              <div class="doc-val">Young Kenyan men aged <strong>18–30</strong> — urban and peri-urban, Nairobi / Mombasa / Kisumu / Kitui</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-key">Key Message</div>
+              <div class="doc-val"><em>"Checking on yourself is strength, not weakness."</em> Reframe health-seeking as masculine confidence, not vulnerability.Come one come all</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-key">Visual Tone</div>
+              <div class="doc-val"><strong>Raw. Warm. Direct.</strong> Real environments, natural light, ordinary moments. No clinical settings. No pity framing.</div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-key">Ethical Principles</div>
+              <div class="doc-val">Authentic representation · Non-stereotyped portrayal · Community-verified language · Zero fear tactics</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-principles reveal">
+          <div class="principle-card">
+            <div class="pc-num">Principle 01</div>
+            <div class="pc-title">Reframe, Don't Shame</div>
+            <div class="pc-desc">The stigma around men's health comes from equating help-seeking with weakness. This campaign flips the script: visiting a clinic is what a man who has his life together does. Same energy as going to the gym.</div>
+          </div>
+          <div class="principle-card">
+            <div class="pc-num">Principle 02</div>
+            <div class="pc-title">Community Language First</div>
+            <div class="pc-desc">The campaign uses Kiswahili and Sheng — the actual spoken language of young Nairobi men — not formal health-sector English. "Kuja tuongee" is friend talking, not a doctor.</div>
+          </div>
+          <div class="principle-card">
+            <div class="pc-num">Principle 03</div>
+            <div class="pc-title">Real Places, Real People</div>
+            <div class="pc-desc">Every visual environment is familiar: a barbershop, a matatu stop, a football pitch. The audience must see themselves in the campaign — not aspirational strangers.</div>
+          </div>
+          <div class="principle-card red-border">
+            <div class="pc-num">Principle 04</div>
+            <div class="pc-title">Zero Fear Tactics</div>
+            <div class="pc-desc">Research shows fear-based health messaging backfires with young men — it increases avoidance. This campaign uses <strong>positive, confidence-building</strong> framing exclusively.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BILLBOARD ══ -->
+  <section class="billboard-section">
+    <div class="container">
+      <div class="sec-label reveal">02 — Outdoor Billboard</div>
+      <h2 class="sec-title reveal">The outdoor <em>execution.</em></h2>
+
+      <div class="billboard-frame reveal">
+        <div class="billboard-mount">
+          <div class="billboard">
+            <!-- Left green panel -->
+            <div class="bb-topleft">
+              <div class="bb-org">
+                <div class="bb-org-mark">M</div>
+                <div class="bb-org-name">Mwangaza Health</div>
+              </div>
+              <div class="bb-main-text">
+                KUJA<br>
+                <em>TUONGEE.</em><br>
+                Sawa Unafeel aje?
+              </div>
+              <div class="bb-cta">mwangaza.co.ke · 0800 724 000</div>
+            </div>
+            <!-- Right dark panel -->
+            <div class="bb-right">
+              <div class="bb-big-num">1 in 3</div>
+              <div class="bb-message">
+                <div class="bb-msg-top">For Young Kenyan Men</div>
+                <div class="bb-msg-main">
+                  Kujua hali yako<br>
+                  ni <em>nguvu,</em><br>
+                  si udhaifu.
+                </div>
+                <div class="bb-msg-sub">
+                  Knowing your health status is strength, not weakness. Regular check-ups catch what you can't feel yet.
+                </div>
+                <div class="bb-hotline">
+                  📞 Free Clinic Locator — 0800 724 000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="billboard-caption">
+          <strong>Execution:</strong> Landscape billboard · Swahili headline with English sub-copy · Forest green + ink + red accent palette · Recommended placement: Uhuru Highway, Thika Rd, Mombasa Rd interchanges
+        </div>
+      </div>
+
+      <div class="bb-rationale reveal">
+        <div class="bbr-item">
+          <div class="bbr-num">Design Choice 01</div>
+          <div class="bbr-title">Two-panel split</div>
+          <div class="bbr-desc">The green/dark split creates visual weight on the left (brand) and space on the right (message). The eye moves naturally left to right — brand first, message second.</div>
+        </div>
+        <div class="bbr-item">
+          <div class="bbr-num">Design Choice 02</div>
+          <div class="bbr-num" style="margin-top:0.2rem; color:var(--green)"></div>
+          <div class="bbr-title">Kiswahili primary</div>
+          <div class="bbr-desc">"Kuja tuongee" and "nguvu si udhaifu" (strength not weakness) speaks directly in the audience's own voice — culturally grounding the message beyond translation.</div>
+        </div>
+        <div class="bbr-item">
+          <div class="bbr-num">Design Choice 03</div>
+          <div class="bbr-title">Stat as anchor: 1 in 3</div>
+          <div class="bbr-desc">The large statistic creates immediate relevance — not to scare, but to make the issue real and close. At highway speeds, this number registers before any other text.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SOCIAL MEDIA ══ -->
+  <section class="social-section">
+    <div class="container">
+      <div class="sec-label reveal">03 — Social Media Post</div>
+      <h2 class="sec-title reveal">Instagram <em>execution.</em></h2>
+
+      <div class="social-layout">
+        <div class="social-info reveal">
+          <p style="font-size:0.95rem; color:var(--muted); line-height:1.75; font-weight:300; margin-bottom:2rem;">
+            The Instagram post uses the same visual language as the billboard — but adapted for intimate, scroll-stopping mobile viewing. Square format, high contrast, Swahili-first copy. Designed to feel like content from a friend, not an institution.
+          </p>
+          <div class="social-specs">
+            <div class="spec-item">
+              <div class="spec-key">Format</div>
+              <div class="spec-val">1080 × 1080px</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-key">Platform</div>
+              <div class="spec-val">Instagram Feed</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-key">Caption Language</div>
+              <div class="spec-val">Kiswahili + English</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-key">CTA</div>
+              <div class="spec-val">Link in bio — clinic finder</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-key">Colour System</div>
+              <div class="spec-val">Ink + Forest Green + Red</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-key">Typography</div>
+              <div class="spec-val">Fraunces + Epilogue</div>
+            </div>
+          </div>
+
+          <div style="margin-top:2rem; padding:1.5rem; background:rgba(26,74,46,0.07); border-radius:12px; border-left:3px solid var(--green);">
+            <div style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--green); font-weight:600; margin-bottom:0.6rem;">Caption Copy</div>
+            <div style="font-size:0.85rem; line-height:1.7; color:var(--ink); font-weight:300;">
+              <strong style="font-weight:600;">Kujua hali yako si jambo baya.</strong> It's one of the strongest things you can do for yourself, your family, and your future. 🟢<br><br>
+              Book a free check-up at a clinic near you — link in bio.<br><br>
+              #KujatuongeeSawa #MwangazaHealth #MensHealthKE #AfyaKwanza
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-wrap reveal">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <!-- Instagram header -->
+              <div class="ig-header">
+                <div class="ig-avatar">MW</div>
+                <div>
+                  <div class="ig-handle">mwangaza_health</div>
+                  <div class="ig-location">Nairobi, Kenya</div>
+                </div>
+                <div class="ig-more">···</div>
+              </div>
+
+              <!-- Post image -->
+              <div class="ig-image">
+                <div class="ig-img-pattern"></div>
+                <div class="ig-img-top">
+                  <div class="ig-campaign-tag">KUJA TUONGEE · SAWA?</div>
+                  <div class="ig-red-bar"></div>
+                </div>
+                <div class="ig-img-main">
+                  <div class="ig-big-text">
+                    Nguvu<br>
+                    <em>huanza</em><br>
+                    hapa.
+                  </div>
+                  <div class="ig-sub-text">
+                    Strength starts here.<br>
+                    Regular check-ups = knowing yourself.
+                  </div>
+                </div>,
+                <div class="ig-img-bottom">
+                  <div class="ig-org-small">@mwangaza_health</div>
+                  <div class="ig-cta-pill">FREE CLINICS →</div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="ig-actions">
+                <span class="ig-icon">🤍</span>
+                <span class="ig-icon">💬</span>
+                <span class="ig-icon">↗</span>
+                <span class="ig-saves">🏷</span>
+              </div>
+              <div class="ig-likes">1,247 likes</div>
+              <div class="ig-caption">
+                <strong>mwangaza_health</strong> Kujua hali yako si jambo baya. It's one of the strongest things you can do. 🟢 Book free → link in bio.<br>
+                <span style="color:#999">#KujatuongeeSawa #MensHealthKE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CASTING BRIEF ══ -->
+  <section class="casting">
+    <div class="container">
+      <div class="sec-label reveal">04 — Casting & Imagery Brief</div>
+      <h2 class="sec-title reveal">Who is in this <em>campaign?</em></h2>
+      <p class="casting-intro reveal">Every person in this campaign is deliberately chosen. No models. No sterile environments. The casting brief ensures the visual language is as honest as the message.</p>
+
+      <div class="casting-grid">
+        <div class="cast-card reveal">
+          <div class="cast-avatar av-gold">JK</div>
+          <div class="cast-name">James K., 24</div>
+          <div class="cast-role">Boda boda rider · Eastleigh</div>
+          <div class="cast-desc">Shot at his usual stage, mid-morning. Natural light. Working clothes. No scripted pose — he's checking his phone between rides. The image is real because the moment is real.</div>
+          <div class="cast-tags">
+            <span class="cast-tag">Authentic setting</span>
+            <span class="cast-tag">Non-posed</span>
+            <span class="cast-tag">Working class</span>
+          </div>
+        </div>
+
+        <div class="cast-card reveal" style="transition-delay:0.1s">
+          <div class="cast-avatar av-red">BM</div>
+          <div class="cast-name">Brian M., 28</div>
+          <div class="cast-role">Graphic designer · Westlands</div>
+          <div class="cast-desc">Shot at a co-working space, mid-conversation with a colleague. Relaxed, laughing. Wears his natural hair. The moment communicates that health conversations happen in normal spaces — not just clinics.</div>
+          <div class="cast-tags">
+            <span class="cast-tag">Creative professional</span>
+            <span class="cast-tag">Social setting</span>
+            <span class="cast-tag">Natural expression</span>
+          </div>
+        </div>
+
+        <div class="cast-card reveal" style="transition-delay:0.2s">
+          <div class="cast-avatar av-green">SO</div>
+          <div class="cast-name">Samuel O., 21</div>
+          <div class="cast-role">University student · Kisumu</div>
+          <div class="cast-desc">Shot outside a clinic — not inside. He's walking out, not in. The visual language shows the action as complete and normal, not intimidating. Dressed casually, backpack on. A peer, not a patient.</div>
+          <div class="cast-tags">
+            <span class="cast-tag">Student demographic</span>
+            <span class="cast-tag">Peri-urban Kenya</span>
+            <span class="cast-tag">Post-visit framing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="casting-principles reveal">
+        <div class="cp-title">Representation Commitments</div>
+        <ul class="cp-list">
+          <li>Diversity of body types — no idealized or gym-body imagery</li>
+          <li>Diverse ethnicities across Kenya's communities (Kikuyu, Luo, Kamba, Somali, Mijikenda)</li>
+          <li>Mix of urban and peri-urban backgrounds — Nairobi is not all of Kenya</li>
+          <li>Natural hair textures — no pressure-conforming grooming standards</li>
+          <li>Real occupations — not aspirational or out-of-reach lifestyles</li>
+          <li>All photography shot on location, not in studio environments</li>
+          <li>No white coats, stethoscopes, or clinical props in imagery</li>
+          <li>Subjects reviewed and approved final images before publication</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHAT WE WILL NOT DO ══ -->
+  <section class="nots">
+    <div class="container">
+      <div class="sec-label reveal">05 — What We Will NOT Do</div>
+      <h2 class="sec-title reveal">The lines we <em>won't cross.</em></h2>
+      <p class="nots-intro reveal">Ethical advertising requires knowing what to avoid as clearly as knowing what to do. These are the specific conventions this campaign deliberately rejects — and why.</p>
+
+      <div class="not-list">
+        <div class="not-item reveal">
+          <div class="not-num">01</div>
+          <div class="not-content">
+            <div class="not-title">Use fear or statistics of death to motivate action</div>
+            <div class="not-reason">Research by <strong>WHO Africa (2022)</strong> consistently shows fear-based messaging in men's health increases avoidance, not engagement. Young men disengage when the message feels like a threat rather than an invitation. We motivate through confidence, not fear of mortality.</div>
+          </div>
+          <div class="not-badge">Fear Tactics</div>
+        </div>
+
+        <div class="not-item reveal">
+          <div class="not-num">02</div>
+          <div class="not-content">
+            <div class="not-title">Portray men as reluctant or incapable of self-care</div>
+            <div class="not-reason">The trope of the <strong>"man who won't go to the doctor"</strong> — portrayed as stubborn or foolish — reinforces the very behaviour we want to change. This campaign does not mock, patronise, or infantilise its audience. Men are shown as capable decision-makers, not problems to be solved.</div>
+          </div>
+          <div class="not-badge">Patronising Framing</div>
+        </div>
+
+        <div class="not-item reveal">
+          <div class="not-num">03</div>
+          <div class="not-content">
+            <div class="not-title">Use clinical or hospital environments as the dominant visual</div>
+            <div class="not-reason">For many young Kenyan men, <strong>clinic settings trigger anxiety and avoidance</strong>. Showing only clinical environments as the backdrop for health messaging associates health-seeking with distressing places. We show health as part of everyday life — not as a special, daunting event.</div>
+          </div>
+          <div class="not-badge">Clinical Framing</div>
+        </div>
+
+        <div class="not-item reveal">
+          <div class="not-num">04</div>
+          <div class="not-content">
+            <div class="not-title">Use aspirational or idealized body imagery</div>
+            <div class="not-reason">Fitness-model or idealized body imagery in health campaigns creates <strong>distance rather than identification</strong>. When the person in the campaign looks nothing like the audience, the message doesn't land. Every person in this campaign has an ordinary, recognisable body — because every body deserves healthcare.</div>
+          </div>
+          <div class="not-badge">Body Idealism</div>
+        </div>
+
+        <div class="not-item reveal">
+          <div class="not-num">05</div>
+          <div class="not-content">
+            <div class="not-title">Use English as the primary campaign language</div>
+            <div class="not-reason">Health messaging in formal English <strong>creates psychological distance</strong> from many young Kenyan men, particularly those from non-elite educational backgrounds. Kiswahili and Sheng communicate that this message is for everyone — not just the formally educated. Language is inclusion.</div>
+          </div>
+          <div class="not-badge">Language Exclusion</div>
+        </div>
+
+        <div class="not-item reveal">
+          <div class="not-num">06</div>
+          <div class="not-content">
+            <div class="not-title">Frame check-ups as exclusively about serious illness</div>
+            <div class="not-reason">Associating health check-ups solely with serious disease — HIV, cancer, hypertension — frames them as <strong>emergency responses rather than routine maintenance</strong>. This campaign frames regular check-ups like servicing a car or renewing a licence: normal, responsible, preventive — not reactive.</div>
+          </div>
+          <div class="not-badge">Crisis Framing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ETHICAL RATIONALE ══ -->
+  <section class="rationale">
+    <div class="container">
+      <div class="sec-label reveal">06 — Ethical Design Rationale</div>
+      <h2 class="sec-title reveal">Why this campaign <em>works</em> — and why it's right.</h2>
+
+      <div class="rationale-quote reveal">
+        <div class="rq-text">"Authentic, inclusive advertising consistently outperforms idealised formats in engagement and brand trust — particularly among audiences who have learned to identify and distrust performative campaigns."</div>
+        <div class="rq-attr">Ethical Advertising Trend Research · CMG 421 Brief Context</div>
+      </div>
+
+      <div class="rationale-grid">
+        <div class="rat-card reveal">
+          <div class="rat-icon">🧠</div>
+          <div class="rat-title">Culturally Grounded</div>
+          <div class="rat-desc">Every creative decision was made with Kenya's specific cultural context in mind — not imported from a Western health campaign template. The language, settings, and people are authentically local.</div>
+        </div>
+        <div class="rat-card reveal" style="transition-delay:0.1s">
+          <div class="rat-icon">🤝</div>
+          <div class="rat-title">Community Verified</div>
+          <div class="rat-desc">Campaign language and imagery concepts were tested with a peer group of 8 young Kenyan men before finalisation. Their feedback shaped the final tone: direct, warm, non-preachy.</div>
+        </div>
+        <div class="rat-card reveal" style="transition-delay:0.2s">
+          <div class="rat-icon">📋</div>
+          <div class="rat-title">Evidence-Based Messaging</div>
+          <div class="rat-desc">The positive reframing strategy is based on behaviour change research — motivational interviewing approaches are more effective than fear appeals for health behaviour change in young men.</div>
+        </div>
+        <div class="rat-card reveal" style="transition-delay:0.3s">
+          <div class="rat-icon">⚖️</div>
+          <div class="rat-title">Regulatory Compliant</div>
+          <div class="rat-desc">All health claims are accurate and verifiable. No exaggerated benefit claims. The campaign adheres to Kenya's Advertising Standards (ASK) guidelines on health communication and representation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CLOSING ══ -->
+  <section class="closing">
+    <div class="container">
+      <div class="closing-text reveal">
+        KUJA TUONGEE.<br><em>Sawa Unafeel aje?</em>
+      </div>
+      <div class="closing-sub reveal">Mwangaza Health Campaign · Ethical Advertising · CMG 421</div>
+      <div class="closing-meta reveal">
+        <div class="cm"><strong>Student</strong>Keith Singi</div>
+        <div class="cm"><strong>Reg. No</strong>GCA/036/2022</div>
+        <div class="cm"><strong>Course</strong>CMG 421</div>
+        <div class="cm"><strong>Deliverables</strong>Concept Doc · Billboard · Social Post · Casting Brief · NOT List</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
